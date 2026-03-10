@@ -1,0 +1,18 @@
+关系说明 (参照业务规则编号)
+俱乐部可以有很多会员：通过 members 表实现，club_id 对 members 是一对多。
+
+一个棋手可以有一个且只有一个排名：players 表中的 rank字段直接体现。
+
+俱乐部可以举办许多锦标赛：Tournaments 表中的 organizer_club_id 外键（一对多）。
+
+锦标赛也可以由其他组织赞助：通过 sponsors 和 Tournaments 表实现（一对多）。
+
+每年都有许多锦标赛：Tournaments 表中的 start_date 可用于按年统计。
+
+棋手可以参加零次或多次锦标赛：通过 matches 表间接体现，棋手出现在 matches 表中即表示参加了该锦标赛。
+
+一个棋手在任何时候只能是一个俱乐部的会员：members 表通过时间戳 (join_date, leave_date) 和历史记录来保证业务逻辑。查询当前会员时，筛选 leave_date IS NULL。
+
+一个锦标赛可以有许多棋手：matches 表中包含 player1_id 和 player2_id，一个锦标赛的所有 player_id 去重后即为参赛棋手。
+
+一个锦标赛可以存在两个参赛棋手之间进行的零场或多场比赛：matches 表直接记录这些比赛，通过 tournament_code 关联。
